@@ -1,13 +1,4 @@
-"""
-XGBoost Student Pass/Fail Demo (Preserved Original — Optional Dependency)
-=========================================================================
-Preserves your original XGboost.py learning script with a safe ImportError
-check so it prints installation instructions cleanly when `xgboost` is not
-installed, plus ROC-AUC & Log Loss evaluation when installed.
-"""
-
 import sys
-
 import pandas as pd
 from sklearn.metrics import (
     accuracy_score,
