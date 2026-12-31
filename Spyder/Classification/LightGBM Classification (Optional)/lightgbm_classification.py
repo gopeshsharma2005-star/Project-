@@ -1,19 +1,4 @@
-"""
-LightGBM Classification (Optional Dependency) — Beginner-Friendly Implementation
-================================================================================
-Fast leaf-wise histogram gradient boosting for binary classification on
-Scikit-learn's Breast Cancer dataset.
-
-NOTE: `lightgbm` is an OPTIONAL dependency (not installed by default).
-To install it in your Anaconda environment, run:
-    pip install lightgbm
-
-Run directly in Spyder (F5) or via terminal:
-    python lightgbm_classification.py
-"""
-
 import sys
-
 import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.datasets import load_breast_cancer
