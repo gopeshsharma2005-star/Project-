@@ -1,14 +1,3 @@
-"""
-K-Nearest Neighbors (KNN) Classification — Beginner-Friendly Implementation
-===========================================================================
-Classifies breast tumors (Malignant vs Benign) by letting the K closest
-scaled training neighbors vote on the class label.
-
-Run directly in Spyder (F5) or via terminal:
-    python knn_classification.py
-"""
-
-# 1. Import required libraries
 import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.datasets import load_breast_cancer
@@ -28,7 +17,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-# 2. Load dataset
+
 cancer = load_breast_cancer(as_frame=True)
 df = cancer.frame.copy()
 
@@ -36,16 +25,16 @@ print("=== DATASET OVERVIEW ===")
 print("Shape:", df.shape)
 print("Missing values:", int(df.isnull().sum().sum()))
 
-# 3. Separate features and target
+
 X = df.drop(columns=["target"])
 y = df["target"]
 
-# 4. Stratified 80/20 split
+
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.20, random_state=42, stratify=y
 )
 
-# 5. Compare odd values of K (odd K avoids ties in binary voting!)
+# Compare odd values of K (odd K avoids ties in binary voting!)
 k_values = [1, 3, 5, 7, 9, 11, 15, 21]
 rows = []
 for k in k_values:
@@ -71,7 +60,7 @@ k_df = pd.DataFrame(rows)
 print("\n=== CHOOSING K (ODD VALUES AVOID VOTING TIES) ===")
 print(k_df.to_string(index=False))
 
-# 6. Train final KNN classifier with best K
+# Train final KNN classifier with best K
 best_k = int(k_df.loc[k_df["F1"].idxmax(), "K"])
 knn_model = Pipeline(
     steps=[
@@ -84,7 +73,7 @@ knn_model.fit(X_train, y_train)
 y_pred = knn_model.predict(X_test)
 y_prob = knn_model.predict_proba(X_test)[:, 1]
 
-# 7. Evaluate model
+
 print(f"\n=== FINAL KNN CLASSIFIER (K={best_k}, weights='distance') ===")
 print(f"Accuracy  : {accuracy_score(y_test, y_pred):.4f}")
 print(f"Precision : {precision_score(y_test, y_pred):.4f}")
@@ -95,7 +84,7 @@ print(f"PR-AUC    : {average_precision_score(y_test, y_prob):.4f}")
 print(f"Log Loss  : {log_loss(y_test, y_prob):.4f}")
 print("\nClassification Report:\n", classification_report(y_test, y_pred, target_names=cancer.target_names))
 
-# 8. Visualize K Tuning Curve and Confusion Matrix
+# Visualize K Tuning Curve and Confusion Matrix
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
 
 axes[0].plot(k_df["K"], k_df["Accuracy"], marker="o", label="Accuracy", color="steelblue")
