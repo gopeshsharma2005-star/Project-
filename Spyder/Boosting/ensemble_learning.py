@@ -1,10 +1,3 @@
-"""
-Ensemble Learning Comparison: Bagging, AdaBoost & Stacking (Preserved & Upgraded)
-=================================================================================
-Preserves your original student Pass/Fail ensemble learning script comparing
-Bagging, AdaBoost, and Stacking, upgraded with full classification metrics
-(Precision, Recall, F1-Score, ROC-AUC, and Confusion Matrix).
-"""
 
 import pandas as pd
 from sklearn.ensemble import AdaBoostClassifier, BaggingClassifier, StackingClassifier
