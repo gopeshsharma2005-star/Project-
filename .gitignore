@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter & Spyder
+.ipynb_checkpoints/
+.spyderproject/
+.spyproject/
+
+# Testing & Linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Generated plot images (keep committed docs/assets if any)
+*.tmp

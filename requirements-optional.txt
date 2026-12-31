@@ -1,0 +1,5 @@
+# Optional Boosting Extensions (not required to run core curriculum scripts)
+# Install only when you want to run the XGBoost and LightGBM scripts live:
+#     pip install -r requirements-optional.txt
+xgboost>=2.0.0
+lightgbm>=4.0.0

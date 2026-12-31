@@ -1,0 +1,15 @@
+# Core Data Science & Machine Learning dependencies (matched to actual imports)
+numpy>=1.26.0
+pandas>=2.1.0
+matplotlib>=3.8.0
+scikit-learn>=1.5.0
+nltk>=3.8.0
+
+# Jupyter Notebook support
+jupyter>=1.0.0
+nbformat>=5.9.0
+nbconvert>=7.14.0
+
+# Code Quality & Automated Testing
+pytest>=8.0.0
+ruff>=0.6.0

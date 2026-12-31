@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+exclude = [
+    ".git",
+    ".ipynb_checkpoints",
+    "__pycache__",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = [
+    "E501",  # Keep beginner-friendly comments and readable print strings flexible
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
