@@ -1,15 +1,3 @@
-"""
-Linear Discriminant Analysis (LDA) — Beginner-Friendly Implementation
-=====================================================================
-A generative classifier that models each class as a Gaussian distribution
-sharing the SAME covariance matrix, producing a straight linear boundary —
-and also projects data onto maximally separating axes!
-
-Run directly in Spyder (F5) or via terminal:
-    python lda_classification.py
-"""
-
-# 1. Import required libraries
 import matplotlib.pyplot as plt
 from sklearn.datasets import load_breast_cancer, load_wine
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
@@ -28,7 +16,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-# 2. Load Breast Cancer dataset (Binary Classification)
+
 cancer = load_breast_cancer(as_frame=True)
 X = cancer.data
 y = cancer.target
@@ -37,7 +25,7 @@ print("=== DATASET OVERVIEW (BREAST CANCER) ===")
 print("Shape:", X.shape)
 print("Missing values:", int(X.isnull().sum().sum()))
 
-# 3. Stratified 80/20 split
+
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.20, random_state=42, stratify=y
 )
@@ -51,11 +39,11 @@ lda_model = Pipeline(
 )
 lda_model.fit(X_train, y_train)
 
-# 5. Predict labels and probabilities
+# Predict labels and probabilities
 y_pred = lda_model.predict(X_test)
 y_prob = lda_model.predict_proba(X_test)[:, 1]
 
-# 6. Evaluate binary classification performance
+# Evaluate binary classification performance
 print("\n=== MODEL EVALUATION (LDA — BREAST CANCER) ===")
 print(f"Accuracy  : {accuracy_score(y_test, y_pred):.4f}")
 print(f"Precision : {precision_score(y_test, y_pred):.4f}")
@@ -66,7 +54,7 @@ print(f"PR-AUC    : {average_precision_score(y_test, y_prob):.4f}")
 print(f"Log Loss  : {log_loss(y_test, y_prob):.4f}")
 print("\nClassification Report:\n", classification_report(y_test, y_pred, target_names=cancer.target_names))
 
-# 7. Bonus: LDA as Supervised Dimensionality Reduction on 3-Class Wine Dataset
+# Bonus: LDA as Supervised Dimensionality Reduction on 3-Class Wine Dataset
 wine = load_wine(as_frame=True)
 Xw_train, Xw_test, yw_train, yw_test = train_test_split(
     wine.data, wine.target, test_size=0.20, random_state=42, stratify=wine.target
@@ -77,7 +65,7 @@ Xw_test_2d = wine_lda.transform(Xw_test)
 print("=== BONUS: MULTICLASS WINE DATASET (3 classes -> 2 LDA axes) ===")
 print(f"Wine Test Accuracy: {accuracy_score(yw_test, wine_lda.predict(Xw_test)):.4f}")
 
-# 8. Visualize Breast Cancer Confusion Matrix & Wine 2D LDA Projection
+# Visualize Breast Cancer Confusion Matrix & Wine 2D LDA Projection
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
 
 ConfusionMatrixDisplay.from_predictions(
