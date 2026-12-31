@@ -1,6 +1,5 @@
 """
 Mini-Batch Gradient Descent from Scratch — Marks Prediction (Preserved Original)
-================================================================================
 Preserves the original beginner-friendly NumPy implementation of Mini-Batch
 Gradient Descent for linear regression (y = m*x + c), enhanced with MSE
 tracking per epoch and a convergence curve plot.
